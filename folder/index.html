@@ -1,0 +1,639 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="嘿~科技，分享 AI 工具、科技应用、效率技巧，以及有趣的数字化玩法。">
+  <title>嘿~科技 | 探索科技的更多可能</title>
+
+  <style>
+    :root {
+      --primary: #536dfe;
+      --secondary: #8b5cf6;
+      --dark: #172033;
+      --muted: #68748a;
+      --light: #f5f7ff;
+      --border: #e9ecf5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "Microsoft YaHei", sans-serif;
+      color: var(--dark);
+      background: #fff;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    /* 导航栏 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255,255,255,.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(233,236,245,.8);
+    }
+
+    nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 34px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* 首屏 */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 110px 0 100px;
+      background:
+        radial-gradient(ellipse at 85% 30%, #e7eaff 0, transparent 38%),
+        radial-gradient(ellipse at 10% 90%, #f0eaff 0, transparent 35%);
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 30px;
+      background: #eef1ff;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 25px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    h1 {
+      font-size: clamp(42px, 5.5vw, 68px);
+      line-height: 1.2;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+    }
+
+    h1 span {
+      display: block;
+      color: var(--primary);
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 470px;
+      margin-bottom: 34px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 23px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: .25s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      box-shadow: 0 8px 22px #536dfe35;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* 科技插画 */
+    .visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 360px;
+    }
+
+    .visual svg {
+      width: 100%;
+      max-width: 470px;
+      overflow: visible;
+    }
+
+    .visual-glow {
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: #8295ff;
+      filter: blur(100px);
+      opacity: .2;
+    }
+
+    /* 内容方向 */
+    .section {
+      padding: 95px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-heading .tag {
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .section-heading h2 {
+      font-size: 34px;
+      margin: 10px 0;
+      letter-spacing: -1px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      padding: 28px 24px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: #fff;
+      transition: .25s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: #cbd3ff;
+      box-shadow: 0 16px 40px #273b7710;
+    }
+
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: #eef1ff;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+
+    .card-icon svg {
+      width: 25px;
+      height: 25px;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 9px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    /* 关于 */
+    .about {
+      background: var(--light);
+    }
+
+    .about-inner {
+      max-width: 720px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .about-inner h2 {
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    .about-inner p {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    /* 联系 */
+    .contact {
+      padding: 90px 0;
+      text-align: center;
+    }
+
+    .contact h2 {
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    .contact p {
+      color: var(--muted);
+      margin-bottom: 30px;
+    }
+
+    .contact .actions {
+      justify-content: center;
+    }
+
+    footer {
+      padding: 25px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    /* 手机适配 */
+    @media (max-width: 800px) {
+      .hero {
+        padding: 75px 0;
+      }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .visual {
+        min-height: 260px;
+      }
+
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .section {
+        padding: 70px 0;
+      }
+    }
+
+    @media (max-width: 520px) {
+      nav {
+        height: 65px;
+      }
+
+      .nav-links {
+        gap: 15px;
+        font-size: 12px;
+      }
+
+      .logo {
+        font-size: 20px;
+      }
+
+      h1 {
+        font-size: 43px;
+      }
+
+      .hero-desc {
+        font-size: 15px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .section-heading h2,
+      .contact h2 {
+        font-size: 28px;
+      }
+
+      .visual {
+        min-height: 220px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">嘿<span>~</span>科技</a>
+        <div class="nav-links">
+          <a href="#home">首页</a>
+          <a href="#topics">内容方向</a>
+          <a href="#about">关于我们</a>
+          <a href="#contact">关注我们</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 首屏介绍 -->
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+
+        <div>
+          <div class="eyebrow">EXPLORE THE FUTURE</div>
+
+          <h1>
+            嘿~科技
+            <span>探索更多可能。</span>
+          </h1>
+
+          <p class="hero-desc">
+            分享 AI 工具、科技应用、效率技巧，
+            以及各种有趣的数字化玩法。
+            让科技变得简单，让创意触手可及。
+          </p>
+
+          <div class="actions">
+            <a class="btn btn-primary"
+               href="https://www.youtube.com/@你的频道链接"
+               target="_blank" rel="noopener noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24"
+                   fill="currentColor" aria-hidden="true">
+                <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
+              </svg>
+              访问 YouTube
+            </a>
+
+            <a class="btn btn-outline"
+               href="https://github.com/你的用户名"
+               target="_blank" rel="noopener noreferrer">
+              GitHub →
+            </a>
+          </div>
+        </div>
+
+        <!-- 内嵌 SVG 科技插画 -->
+        <div class="visual">
+          <div class="visual-glow"></div>
+
+          <svg viewBox="0 0 500 400" fill="none"
+               xmlns="http://www.w3.org/2000/svg"
+               aria-label="科技与人工智能主题插画">
+
+            <circle cx="250" cy="200" r="145"
+                    stroke="#B9C5FF" stroke-width="1.5"
+                    stroke-dasharray="5 8"/>
+
+            <circle cx="250" cy="200" r="115"
+                    fill="#EEF1FF"/>
+
+            <path d="M250 70L340 122V226L250 278L160 226V122L250 70Z"
+                  fill="url(#hex)" stroke="#8295FF"
+                  stroke-width="2"/>
+
+            <path d="M250 112L305 144V208L250 240L195 208V144L250 112Z"
+                  fill="white" stroke="#536DFE" stroke-width="2"/>
+
+            <circle cx="250" cy="176" r="32"
+                    fill="#536DFE" opacity=".12"/>
+
+            <path d="M250 145L258 167L281 176L258 184L250 207L242 184L219 176L242 167L250 145Z"
+                  fill="#536DFE"/>
+
+            <circle cx="250" cy="200" r="7" fill="#8B5CF6"/>
+
+            <circle cx="115" cy="120" r="13" fill="#8B5CF6"/>
+            <circle cx="380" cy="105" r="9" fill="#536DFE"/>
+            <circle cx="390" cy="285" r="15" fill="#D9DFFF"/>
+            <circle cx="125" cy="290" r="8" fill="#536DFE"/>
+
+            <path d="M115 120L180 150M380 105L320 145M390 285L320 240M125 290L180 235"
+                  stroke="#AAB8FF" stroke-width="2"
+                  stroke-dasharray="4 6"/>
+
+            <rect x="40" y="175" width="95" height="48" rx="12"
+                  fill="white" stroke="#E1E6FF"/>
+            <circle cx="59" cy="199" r="6" fill="#536DFE"/>
+            <path d="M73 193H119M73 203H106"
+                  stroke="#AAB5D8" stroke-width="4"
+                  stroke-linecap="round"/>
+
+            <rect x="365" y="170" width="95" height="48" rx="12"
+                  fill="white" stroke="#E1E6FF"/>
+            <path d="M382 194L391 203L408 184"
+                  stroke="#8B5CF6" stroke-width="3"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M417 192H445M417 202H435"
+                  stroke="#AAB5D8" stroke-width="4"
+                  stroke-linecap="round"/>
+
+            <defs>
+              <linearGradient id="hex" x1="160" y1="70"
+                              x2="340" y2="278"
+                              gradientUnits="userSpaceOnUse">
+                <stop stop-color="#E5E9FF"/>
+                <stop offset="1" stop-color="#D5D0FF"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 内容方向 -->
+    <section class="section" id="topics">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="tag">WHAT WE SHARE</div>
+          <h2>探索科技的不同方向</h2>
+          <p>从实用工具到创意应用，发现科技带来的更多可能。</p>
+        </div>
+
+        <div class="cards">
+
+          <article class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="1.8"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3L14.5 9.5L21 12L14.5 14.5L12 21L9.5 14.5L3 12L9.5 9.5L12 3Z"/>
+              </svg>
+            </div>
+            <h3>AI 教程</h3>
+            <p>探索人工智能工具，学习提示词、AI 工作流与实用玩法。</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="1.8"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="3" width="16" height="18" rx="3"/>
+                <path d="M8 8H16M8 12H16M8 16H13"/>
+              </svg>
+            </div>
+            <h3>软件工具</h3>
+            <p>发现实用软件与效率神器，让日常工作和生活更加轻松。</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="1.8"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 8L3 12L8 16M16 8L21 12L16 16M14 4L10 20"/>
+              </svg>
+            </div>
+            <h3>网站开发</h3>
+            <p>分享网站制作、AI 编程与有趣的网页创意实践。</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="1.8"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z"/>
+                <path d="M4 7.5L12 12L20 7.5M12 12V21"/>
+              </svg>
+            </div>
+            <h3>开源资源</h3>
+            <p>挖掘 GitHub 上的免费工具、开源项目与优质数字资源。</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 关于我们 -->
+    <section class="section about" id="about">
+      <div class="container">
+        <div class="about-inner">
+          <div class="section-heading">
+            <div class="tag">ABOUT US</div>
+            <h2>让科技不再复杂</h2>
+          </div>
+
+          <p>
+            我们相信，科技不应该只是专业人士的专属。
+            无论你是否懂编程，都可以借助 AI 和各种数字工具，
+            把想法变成现实。
+            <br><br>
+            这里分享的不只是技术，还有更简单、更高效的生活方式。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 社交链接 -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <h2>一起探索更多可能</h2>
+        <p>关注我们，获取更多 AI 教程与科技应用分享。</p>
+
+        <div class="actions">
+          <a class="btn btn-primary"
+             href="https://www.youtube.com/@你的频道链接"
+             target="_blank" rel="noopener noreferrer">
+            关注 YouTube 频道 →
+          </a>
+
+          <a class="btn btn-outline"
+             href="https://github.com/你的用户名"
+             target="_blank" rel="noopener noreferrer">
+            查看 GitHub 项目
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> 嘿~科技 · 用科技探索更多可能。
+    </div>
+  </footer>
+
+  <script>
+    // 自动更新页脚年份
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
